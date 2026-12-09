@@ -42,6 +42,8 @@ Click the eye again to unhide.
 
 `<provider>/<modelId>` hides one model; `<provider>/*` hides a whole provider. Delete the file (or empty the array) to restore everything.
 
+A click is only ever written after the page has read this file, so a failed read can never truncate it.
+
 ## What it does and does not touch
 
 - **Does** filter `ctx.llm.listModels()` — the catalog the model picker is built from.
@@ -53,6 +55,7 @@ Click the eye again to unhide.
 - Hiding the model that is currently in use makes `/model` report it as unavailable. Switch to another model first.
 - The eye buttons are inserted into the model rows at runtime: DSH has a per-provider slot but no per-row slot. If a future DSH release changes the model-row markup (`data-row-key` / the row's first `input`), the client half needs a matching update — issues are welcome.
 - Client half: refresh the page after an update. Host half: restart DSH.
+- If the settings page cannot read the hidden set (host still starting, or a request times out), it retries in the background with backoff and queues the clicks you made meanwhile — they are merged into the real list once it arrives, never written over it. Nothing is written until the current state is known.
 
 ## Compatibility
 
