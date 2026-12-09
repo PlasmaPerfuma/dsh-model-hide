@@ -1,6 +1,6 @@
 {
   "name": "dsh-model-hide",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Hide models from the DeepSeek Harness model picker with an eye toggle on each model row; configuration and credentials stay untouched.",
   "license": "MIT",
